@@ -1216,7 +1216,7 @@
 
     function renderPhrases() {
       document.getElementById("phraseList").innerHTML = PHRASES.map(p => `
-        <div class="phrase-item" onclick="copyText('${p.jp.replace(/'/g, "\'")}')">
+        <div class="phrase-item" onclick="copyText('${p.jp.replace(/'/g, "\\'")}')">
           <div class="phrase-jp">${p.jp}</div>
           <div class="phrase-kana">${p.kana}</div>
           <div class="phrase-zh">${p.zh}（點擊複製日文）</div>
@@ -1293,5 +1293,6 @@
   </script>
 </body>
 </html>
+
 
 
