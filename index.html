@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>熊野古道大邊路踏破｜8日古道旅人手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #F4EFE6;
+      --bg-card: #FCF9F2;
+      --bg-moss: #E7EDE4;
+      --ink-sumi: #232924;
+      --ink-muted: #5C665E;
+      --accent-kusa: #3E6248;
+      --accent-kusa-dark: #2B4532;
+      --accent-shu: #B84A39;
+      --accent-hinoki: #9A6B38;
+      --border-stone: #D8D1C2;
+      --shadow-soft: 0 4px 16px rgba(35, 41, 36, 0.06);
+      --radius-card: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans TC', 'Noto Serif JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-sumi);
+      line-height: 1.65;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(62, 98, 72, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(154, 107, 56, 0.06) 0%, transparent 40%);
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 88px;
+    }
+
+    /* 古道卷軸頁首 */
+    .hero-header {
+      background: linear-gradient(160deg, #2D4A36 0%, #3E6248 62%, #527358 100%);
+      color: #FAF7F0;
+      padding: 22px 20px 20px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::after {
+      content: "大辺路";
+      position: absolute;
+      right: -8px;
+      bottom: -14px;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 76px;
+      font-weight: 700;
+      color: rgba(250, 247, 240, 0.07);
+      pointer-events: none;
+      letter-spacing: 4px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      background: rgba(250, 247, 240, 0.16);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.5px;
+    }
+
+    .hero-title {
+      margin: 10px 0 6px;
+      font-family: 'Noto Serif JP', 'Noto Sans TC', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(250, 247, 240, 0.88);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .hero-badge {
+      font-size: 11.5px;
+      background: rgba(20, 35, 25, 0.35);
+      border: 1px solid rgba(250, 247, 240, 0.22);
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    /* 主分頁切換列（行程 / 翻譯 / 搭車 / 美食 / 天氣） */
+    .primary-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 12px 14px 6px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(244, 239, 230, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-stone);
+    }
+
+    .ptab-btn {
+      border: 1px solid var(--border-stone);
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.18s ease;
+    }
+
+    .ptab-btn span.icon {
+      font-size: 15px;
+      line-height: 1.1;
+    }
+
+    .ptab-btn.active {
+      background: var(--accent-kusa);
+      color: #FAF7F0;
+      border-color: var(--accent-kusa);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(62, 98, 72, 0.25);
+    }
+
+    /* 每日行程分頁列（D1 ~ D8） */
+    .day-tabs-wrap {
+      padding: 10px 14px 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .day-tabs-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1px solid var(--border-stone);
+      background: var(--bg-card);
+      color: var(--ink-sumi);
+      border-radius: 14px;
+      padding: 7px 12px;
+      margin-right: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.16s ease;
+    }
+
+    .day-pill strong {
+      font-size: 13px;
+    }
+
+    .day-pill small {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .day-pill.active {
+      background: var(--accent-hinoki);
+      color: #FFFDF9;
+      border-color: var(--accent-hinoki);
+    }
+
+    .day-pill.active small {
+      color: rgba(255, 253, 249, 0.9);
+    }
+
+    /* 內容區塊 */
+    .main-content {
+      padding: 10px 14px 20px;
+    }
+
+    .section-view {
+      display: none;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-family: 'Noto Serif JP', 'Noto Sans TC', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-kusa-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stamp-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-moss);
+      color: var(--accent-kusa-dark);
+      border: 1px solid rgba(62, 98, 72, 0.25);
+      margin: 2px 4px 2px 0;
+      font-weight: 500;
+    }
+
+    .stamp-tag.chu {
+      background: #F9EAE6;
+      color: var(--accent-shu);
+      border-color: rgba(184, 74, 57, 0.3);
+    }
+
+    /* 關鍵點位與車站 Google Maps 連結按鈕群 */
+    .map-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-stone);
+    }
+
+    .map-bar-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .map-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .gmap-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #F3EFE4;
+      border: 1px solid #C8BFA9;
+      color: #26422E;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .gmap-btn:hover,
+    .gmap-btn:active {
+      background: var(--accent-kusa);
+      color: #FFFFFF;
+      border-color: var(--accent-kusa);
+    }
+
+    .timeline-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 18px;
+      padding-bottom: 12px;
+      border-left: 2px solid #C8D4C9;
+      font-size: 13.5px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-kusa);
+      border: 2px solid var(--bg-card);
+    }
+
+    .time-chip {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--accent-kusa-dark);
+      background: var(--bg-moss);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+
+    .warn-box {
+      background: #FDF4E7;
+      border-left: 4px solid var(--accent-hinoki);
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 10px;
+      color: #463218;
+    }
+
+    .alert-box {
+      background: #FDECE9;
+      border-left: 4px solid var(--accent-shu);
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 10px;
+      color: #582017;
+    }
+
+    /* 記帳模組 */
+    .expense-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-moss);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+
+    .expense-total {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent-shu);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-stone);
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--ink-sumi);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent-kusa);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #EFEAE0;
+      color: var(--ink-sumi);
+      border: 1px solid var(--border-stone);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .btn-danger-sm {
+      background: transparent;
+      color: var(--accent-shu);
+      border: 1px solid rgba(184, 74, 57, 0.35);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .expense-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border-stone);
+      font-size: 13px;
+    }
+
+    .expense-item:last-child {
+      border-bottom: none;
+    }
+
+    /* 照片打卡模組 */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .photo-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-stone);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 12px;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 124px;
+      object-fit: cover;
+      display: block;
+      background: #E8E3D8;
+    }
+
+    .photo-meta {
+      padding: 8px 9px;
+    }
+
+    .photo-caption {
+      font-weight: 600;
+      color: var(--ink-sumi);
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+
+    .photo-time {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    /* 翻譯／搭車／美食／天氣 卡片樣式 */
+    .phrase-item {
+      border-bottom: 1px dashed var(--border-stone);
+      padding: 10px 0;
+    }
+
+    .phrase-item:last-child {
+      border-bottom: none;
+    }
+
+    .phrase-jp {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-kusa-dark);
+    }
+
+    .phrase-kana {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .phrase-zh {
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .gourmet-item {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border-stone);
+      font-size: 13px;
+    }
+
+    .gourmet-item:last-child {
+      border-bottom: none;
+    }
+
+    .gourmet-badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: #F4ECE1;
+      color: var(--accent-hinoki);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .weather-spot {
+      background: var(--bg-moss);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12.5px;
+    }
+
+    .weather-spot strong {
+      display: block;
+      color: var(--accent-kusa-dark);
+      font-size: 13.5px;
+    }
+
+    .note-small {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .link-btn {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--accent-kusa-dark);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-header">
+      <div class="hero-kicker">🌿 熊野古道・大辺路踏破手冊</div>
+      <h1 class="hero-title">南紀山海 8 日古道行（2027/11/19–11/26）</h1>
+      <p class="hero-sub">紀伊田邊出發 → 安居渡船 → 串本潮岬 → 紀伊勝浦 → 和歌山城</p>
+      <div class="hero-badges">
+        <span class="hero-badge">大邊路 13 章＋中邊路 2 章</span>
+        <span class="hero-badge">11 月下旬約 16:50 日落</span>
+        <span class="hero-badge">不搭計程車・防摸黑</span>
+      </div>
+    </header>
+
+    <!-- 5 大主分頁 -->
+    <nav class="primary-tabs" aria-label="主功能分頁">
+      <button class="ptab-btn active" data-section="itinerary" onclick="switchSection('itinerary')">
+        <span class="icon">🥾</span>每日行程
+      </button>
+      <button class="ptab-btn" data-section="translate" onclick="switchSection('translate')">
+        <span class="icon">💬</span>翻譯
+      </button>
+      <button class="ptab-btn" data-section="transit" onclick="switchSection('transit')">
+        <span class="icon">🚃</span>搭車查詢
+      </button>
+      <button class="ptab-btn" data-section="gourmet" onclick="switchSection('gourmet')">
+        <span class="icon">🍱</span>美食推薦
+      </button>
+      <button class="ptab-btn" data-section="weather" onclick="switchSection('weather')">
+        <span class="icon">⛅</span>即時天氣
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <!-- 分頁 1：每日行程（含 D1~D8 子分頁 + 每日記帳 + 每日照片打卡） -->
+      <section id="sec-itinerary" class="section-view active">
+        <div class="day-tabs-wrap" id="dayTabs"></div>
+        <div id="dayDetailContainer"></div>
+        <div id="dayExpenseContainer"></div>
+        <div id="dayPhotoContainer"></div>
+      </section>
+
+      <!-- 分頁 2：翻譯 -->
+      <section id="sec-translate" class="section-view">
+        <div class="card">
+          <h2 class="card-title">古道與移動常用日語</h2>
+          <p class="note-small">點選下方常用句可複製日文，也可在下方輸入中文快速產生對應日文模板／開啟翻譯工具。</p>
+          <div id="phraseList"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">快速翻譯與查詢捷徑</h2>
+          <textarea id="transInput" rows="2" placeholder="輸入想表達的中文，例如：請問渡船今天有開嗎？／印章在哪裡？"></textarea>
+          <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+            <button class="btn-primary" onclick="generateHelperPhrase()">產生旅人情境句</button>
+            <a class="btn-secondary" style="text-decoration:none;" target="_blank" rel="noopener" href="https://translate.google.com/?sl=zh-TW&tl=ja&op=translate">開啟 Google 翻譯</a>
+          </div>
+          <div id="transOutput" class="warn-box" style="display:none;"></div>
+        </div>
+      </section>
+
+      <!-- 分頁 3：搭車查詢 -->
+      <section id="sec-transit" class="section-view">
+        <div class="card">
+          <h2 class="card-title">即時乘車查詢工具</h2>
+          <p class="note-small">2027/11 班表與 2027/3 JR 改點後須重查；以下提供常用路線查詢入口與關鍵班次提醒。</p>
+          <div class="form-row">
+            <div>
+              <label class="note-small">出發站／巴士站</label>
+              <input type="text" id="fromStation" value="紀伊田辺" />
+            </div>
+            <div>
+              <label class="note-small">抵達站／巴士站</label>
+              <input type="text" id="toStation" value="紀伊富田" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-primary" onclick="openNorikae()">查詢 Yahoo! 乗換案内</button>
+            <a class="btn-secondary" style="text-decoration:none;" target="_blank" rel="noopener" href="https://www.navitime.co.jp/">開啟 NAVITIME</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">關鍵船班、社區巴士與鐵道重點</h2>
+          <div class="timeline-list">
+            <div class="timeline-item">
+              <span class="time-chip">渡船</span><strong>安居の渡し</strong>：僅週六、週日、國定假日運航（1,000 日圓／人），須於乘船前 2 天 17:00 前向保存會（080-2500-3223）發送 SMS 預約。增水、強風或天候不佳會停航。
+            </div>
+            <div class="timeline-item">
+              <span class="time-chip">停駛提醒</span><strong>日置川社區巴士「三舞線」</strong>：週一、三、五運行，<strong>週六、週日、國定假日停駛</strong>。
+            </div>
+            <div class="timeline-item">
+              <span class="time-chip">串本</span><strong>串本町社區巴士</strong>：「和深線」往串本（參考 06:25 串本站→07:00 和深站）；「潮岬・出雲線」每日運行（200 日圓，參考 13:15 串本站→13:34 潮岬観光タワー，回程 16:21 潮岬灯台前→16:36 串本站）。
+            </div>
+            <div class="timeline-item">
+              <span class="time-chip">勝浦・新宮</span><strong>熊野御坊南海巴士「新勝線」</strong>：D6 參考 07:00 紀伊勝浦站→08:13 宇久井站→08:50 阿須賀神社前；回程新宮站往紀伊勝浦站參考 10:00／11:00／11:30／12:00。
+            </div>
+            <div class="timeline-item">
+              <span class="time-chip">浦島</span><strong>ホテル浦島 送迎船</strong>：觀光棧橋步行約 6 分鐘，下午船班 15:10 起約每 15 分鐘一班，最終船約 18:30 前後（依當期公告為準）。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 分頁 4：美食推薦 -->
+      <section id="sec-gourmet" class="section-view">
+        <div class="card">
+          <h2 class="card-title">沿線補給與美食推薦</h2>
+          <div class="gourmet-item">
+            <span class="gourmet-badge">D1 紀伊田邊</span>
+            <div><strong>割烹 秋平 / 味光路海鮮餐飲</strong>：適合抵達第一晚補充體力，並於超商買齊 D2 早餐、行動糧與飲水。</div>
+          </div>
+          <div class="gourmet-item">
+            <span class="gourmet-badge">D2 富田坂・安居</span>
+            <div><strong>自備行動糧為主</strong>：富田坂與安居渡船口周邊餐飲選擇少，建議前晚備妥飯糰、麵包與電解質飲品。</div>
+          </div>
+          <div class="gourmet-item">
+            <span class="gourmet-badge">D3–D4 串本</span>
+            <div><strong>料理 萬口（鰹魚茶泡飯）/ 空海（海鮮丼）</strong>：注意部分店家週四、週日晚間公休；田子與田並站周邊餐飲少，午餐建議自備。</div>
+          </div>
+          <div class="gourmet-item">
+            <span class="gourmet-badge">D5–D6 紀伊勝浦</span>
+            <div><strong>勝浦漁港生鮪魚丼 / 飯店會席・港邊食堂</strong>：那智勝浦以生鮪魚聞名，D5 回到車站或 D6 午餐皆可順道享用。</div>
+          </div>
+          <div class="gourmet-item">
+            <span class="gourmet-badge">D7 和歌山</span>
+            <div><strong>JR 和歌山站周邊午餐</strong>：搭特急黑潮號抵達後先放行李與午餐，下午再前往和歌山城。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 分頁 5：即時天氣 -->
+      <section id="sec-weather" class="section-view">
+        <div class="card">
+          <h2 class="card-title">
+            南紀・和歌山即時天氣
+            <button class="btn-secondary" onclick="fetchAllWeather()">重新整理</button>
+          </h2>
+          <p class="note-small">資料來源：Open-Meteo 即時氣象（若離線或受限，可點下方官方連結查看日本氣象廳／雨雲雷達）。</p>
+          <div id="weatherGrid" class="weather-grid"></div>
+          <div style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="link-btn" target="_blank" rel="noopener" href="https://www.jma.go.jp/bosai/map.html">日本氣象廳雨雲雷達</a>
+            <a class="link-btn" target="_blank" rel="noopener" href="https://tenki.jp/lite/prefecture/30/">tenki.jp 和歌山縣天氣</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function gmapUrl(query) {
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    }
+
+    const ITINERARY_DAYS = [
+      {
+        day: 1,
+        label: "D1",
+        date: "11/19(五)",
+        stay: "宿：紀伊田邊",
+        title: "關西機場 → 紀伊田邊｜No.01 鬪雞神社",
+        stamps: [{ code: "No.01", name: "鬪雞神社（大邊路）", type: "ohe" }],
+        places: [
+          { label: "關西機場", q: "関西空港駅" },
+          { label: "JR 紀伊田邊站", q: "紀伊田辺駅" },
+          { label: "鬪雞神社", q: "闘鶏神社 和歌山県田辺市" }
+        ],
+        steps: [
+          { time: "抵達後", text: "由關西機場搭 JR 往日根野轉乘特急くろしお直達紀伊田邊（或經和歌山換普通車）。" },
+          { time: "白天", text: "前往鬪雞神社蓋 No.01（章台位置與時間官方未公布，白天前往並預留找章時間；扇ヶ浜不在 15 章內，先略過）。" },
+          { time: "傍晚", text: "確認安居の渡し預約狀況，至超商買好 D2 早餐、午餐行動糧與飲水，早點休息。" }
+        ],
+        note: "提醒：押印帳請先下載／準備和歌山縣官方大邊路 13 章與中邊路 2 章版本，勿完全依賴現場臨時取得。"
+      },
+      {
+        day: 2,
+        label: "D2",
+        date: "11/20(六)",
+        stay: "宿：周參見",
+        title: "富田坂＋安居渡船＋仏坂 → 周參見（約 24.5–25 km）",
+        stamps: [
+          { code: "No.02", name: "富田坂（一里松跡）", type: "ohe" },
+          { code: "No.03", name: "安居の渡し", type: "ohe" },
+          { code: "No.04", name: "地主神社", type: "ohe" },
+          { code: "No.05", name: "周參見王子神社", type: "ohe" }
+        ],
+        places: [
+          { label: "紀伊富田站", q: "紀伊富田駅" },
+          { label: "富田坂一里松跡", q: "富田坂 一里松跡 白浜町" },
+          { label: "安居の渡し場", q: "安居の渡し 白浜町" },
+          { label: "地主神社", q: "地主神社 和歌山県すさみ町" },
+          { label: "周參見王子神社", q: "周参見王子神社" },
+          { label: "JR 周參見站", q: "周参見駅" }
+        ],
+        steps: [
+          { time: "06:24", text: "搭早班 JR 普通車往紀伊富田（約 06:49 到），步行約 2.3 km（約 25–30 分鐘）至草堂寺登山口。" },
+          { time: "07:20–11:15", text: "走富田坂約 14.3 km：一里松跡蓋 No.02，翻越安居辻松峠（檢核點：09:15 前未到峠頂需加快），下至安居蓋 No.03。" },
+          { time: "13:30", text: "搭乘安居の渡し過日置川（13:20 前報到；僅週六日祝日開航、1,000 日圓，11/18 17:00 前須 SMS 預約）。" },
+          { time: "13:45–16:40", text: "渡船上岸走仏坂含下村迂迴至地主神社蓋 No.04，再走約 4 km 鋪裝路往周參見王子神社蓋 No.05 並前往周參見住宿。" }
+        ],
+        alert: "11 月下旬約 16:50 日落，本日里程硬且週六社區巴士三舞線停駛。頭燈必備；若 13:45 過後上岸且天色轉暗，No.05 可留 D3 早補，以安全進住為先；遇增水／強風停航且乾燥可評估口ヶ谷橋繞行，雨天增水勿硬走。"
+      },
+      {
+        day: 3,
+        label: "D3",
+        date: "11/21(日)",
+        stay: "宿：串本",
+        title: "長井坂完整走 → 見老津 → 搭 JR 往串本（約 10.5–11.2 km）",
+        stamps: [
+          { code: "No.06", name: "長井坂（和深川）", type: "ohe" },
+          { code: "No.07", name: "長井坂（見老津）", type: "ohe" }
+        ],
+        places: [
+          { label: "JR 周參見站", q: "周参見駅" },
+          { label: "長井坂", q: "長井坂 熊野古道 すさみ町" },
+          { label: "JR 見老津站", q: "見老津駅" },
+          { label: "JR 串本站", q: "串本駅" }
+        ],
+        steps: [
+          { time: "08:30–09:00", text: "自周參見出發（若 D2 未蓋 No.05 可先補蓋），走長井坂一路往南至見老津，蓋 No.06 與 No.07。" },
+          { time: "14:35", text: "於 JR 見老津駅搭往新宮方向普通車，約 15:06 抵達串本（確認列車方向，勿搭反方向；週日社區巴士停駛）。" },
+          { time: "傍晚", text: "辦理串本住宿入住（連住兩晚，D4 可輕裝），晚餐與補給。" }
+        ],
+        note: "D3 行李需自行背過長井坂或事先安排寄送，押印帳與證件請隨身攜帶。"
+      },
+      {
+        day: 4,
+        label: "D4",
+        date: "11/22(一)",
+        stay: "宿：串本",
+        title: "和深三道（No.08–10）＋ 潮岬最南端",
+        stamps: [
+          { code: "No.08", name: "新田平見道", type: "ohe" },
+          { code: "No.09", name: "富山平見道", type: "ohe" },
+          { code: "No.10", name: "飛渡谷道", type: "ohe" }
+        ],
+        places: [
+          { label: "JR 和深站", q: "和深駅" },
+          { label: "富山平見道", q: "富山平見道 串本町" },
+          { label: "JR 田並站", q: "田並駅" },
+          { label: "JR 串本站", q: "串本駅" },
+          { label: "本州最南端碑", q: "本州最南端の碑 串本町" },
+          { label: "潮岬燈台", q: "潮岬灯台" }
+        ],
+        steps: [
+          { time: "06:25", text: "搭串本町社區巴士和深線自串本站往和深站（約 07:00 到）。" },
+          { time: "07:05–11:43", text: "走新田平見道 No.08、富山平見道 No.09、飛渡谷道 No.10（田並站以東約 0.6 km，走完約 0.4 km 石疊核心再回田並），搭 11:43 巴士或 11:59 JR 回串本。" },
+          { time: "13:15–16:36", text: "午餐後搭 13:15 潮岬・出雲線巴士往潮岬（13:34 到），依序走観光タワー → 望樓之芝／本州最南端碑 → 潮岬燈台（最晚入場 16:15），搭 16:21 巴士回串本站（16:36 到）。" }
+        ],
+        alert: "新田平見道封路予定至 2027-04-30、無迂迴；若延期不得闖工區，No.08 須重排。若 11:00 還沒到飛渡谷，改搭 14:29 巴士或 14:57 JR 回串本，潮岬改短看最南端碑與暮色，不硬趕燈台。"
+      },
+      {
+        day: 5,
+        label: "D5",
+        date: "11/23(二·假日)",
+        stay: "宿：紀伊勝浦車站附近",
+        title: "清水峠・二河峠・駿田峠 → 回紀伊勝浦（約 12.5–13 km）",
+        stamps: [
+          { code: "No.11", name: "清水峠", type: "ohe" },
+          { code: "No.12", name: "二河峠", type: "ohe" },
+          { code: "No.13", name: "駿田峠", type: "ohe" }
+        ],
+        places: [
+          { label: "JR 紀伊田原站", q: "紀伊田原駅" },
+          { label: "JR 紀伊浦神站", q: "紀伊浦神駅" },
+          { label: "JR 湯川站", q: "湯川駅 和歌山県" },
+          { label: "JR 紀伊天滿站", q: "紀伊天満駅" },
+          { label: "JR 紀伊勝浦站", q: "紀伊勝浦駅" }
+        ],
+        steps: [
+          { time: "06:32", text: "搭 JR 普通車自串本往紀伊田原（約 06:50 到），走清水峠蓋 No.11，目標 08:20 前到紀伊浦神，搭 08:32 普通車至湯川（08:43 到）。" },
+          { time: "08:50–11:30", text: "湯川站東側約 600 m 蓋 No.12 二河峠，上二河峠頂後原路折返，續走駿田峠蓋 No.13 越峠至紀伊天滿站一帶。" },
+          { time: "11:30 之後", text: "步行約 315 m（約 4 分鐘）至「天満」巴士站，搭新勝線往紀伊勝浦站（車程約 5 分鐘；參考 11:20／11:32／12:13 班次），午餐後放行李休息。" }
+        ],
+        note: "若清水段拖慢，改搭 09:48 紀伊浦神→09:59 湯川，照走二河頂與駿田，搭 12:34 或 13:20 巴士回紀伊勝浦；浦島溫泉留到 D6 下午。"
+      },
+      {
+        day: 6,
+        label: "D6",
+        date: "11/24(三)",
+        stay: "宿：紀伊勝浦車站附近",
+        title: "07:00 早起走小狗子峠＋阿須賀神社 → 浦島日歸溫泉",
+        stamps: [
+          { code: "No.14", name: "小狗子峠", type: "chu" },
+          { code: "No.15", name: "阿須賀神社", type: "chu" }
+        ],
+        places: [
+          { label: "JR 宇久井站", q: "宇久井駅" },
+          { label: "小狗子峠", q: "小狗子峠 那智勝浦町" },
+          { label: "阿須賀神社", q: "阿須賀神社 新宮市" },
+          { label: "JR 新宮站", q: "新宮駅" },
+          { label: "浦島觀光棧橋", q: "ホテル浦島 観光桟橋" },
+          { label: "洞穴露天溫泉 浦島", q: "ホテル浦島 忘帰洞" }
+        ],
+        steps: [
+          { time: "07:00–08:05", text: "搭 07:00 新勝線始發班次自紀伊勝浦站往宇久井站（07:13 到），沿國道 42 往南約 500 m 轉入岔路往返小狗子峠蓋 No.14（檢核點：08:05 前回到宇久井站搭 08:13 車）。" },
+          { time: "08:13–09:45", text: "搭新勝線至阿須賀神社前（08:50 到），步行蓋 No.15 阿須賀神社（押印時間未公告，若未開放停留 15–20 分鐘即折返），步行約 10 分鐘回新宮站。" },
+          { time: "10:00–11:37", text: "搭約 10:00 班次返回紀伊勝浦站（備案 11:00／11:30／12:00），午餐與休息。" },
+          { time: "15:10–18:00", text: "步行約 6 分鐘至觀光棧橋搭 15:10 之後浦島送迎船，泡忘帰洞／玄武洞日歸溫泉（受付 09:00–18:00，大人 2,500 日圓含毛巾），約 17:30–18:00 回程晚餐，避開末班船壓線。" }
+        ],
+        note: "No.14 小狗子峠與 No.15 阿須賀神社屬中邊路押印帳；07:00 出門前晚請備妥早餐。"
+      },
+      {
+        day: 7,
+        label: "D7",
+        date: "11/25(四)",
+        stay: "宿：和歌山車站附近",
+        title: "紀伊勝浦 → 和歌山｜下午和歌山城",
+        stamps: [],
+        places: [
+          { label: "JR 紀伊勝浦站", q: "紀伊勝浦駅" },
+          { label: "JR 和歌山站", q: "和歌山駅" },
+          { label: "和歌山城", q: "和歌山城" },
+          { label: "和歌山縣廳", q: "和歌山県庁" }
+        ],
+        steps: [
+          { time: "08:49–11:48", text: "搭特急くろしお北上至和歌山（約 11:48–11:50 到），放行李與午餐。" },
+          { time: "13:30 前後", text: "自和歌山站搭巴士約 10 分鐘至和歌山城前（或步行約 25 分鐘），停留約 2 小時參觀天守閣（09:00–17:30，最後入場 17:00，410 日圓）、御橋廊下與西之丸庭園。" }
+        ],
+        note: "大邊路踏破証明書主要向和歌山縣廳觀光振興課世界遺産班（〒640-8585，TEL 073-441-2424）依規定辦理寄送申請（約 1 個月，海外可能更久），押印帳與證件切勿寄丟。"
+      },
+      {
+        day: 8,
+        label: "D8",
+        date: "11/26(五)",
+        stay: "返程",
+        title: "和歌山 → 關西機場（依回程航班彈性調整）",
+        stamps: [],
+        places: [
+          { label: "JR 和歌山站", q: "和歌山駅" },
+          { label: "關西機場", q: "関西空港駅" }
+        ],
+        steps: [
+          { time: "航班前 2.5–3h", text: "依確認之回程航班起飛時間往前推算，搭機場巴士或 JR／南海電鐵前往關西機場。" },
+          { time: "彈性原則", text: "若為午后較晚或晚班機，可視時間於市區或和歌山城停留；若為中午前後航班，優先確保準時抵達航廈。" }
+        ],
+        note: "本頁保留 D8 彈性結構，待回程機票與 2027 年交通班表確認後即可一鍵微調。"
+      }
+    ];
+
+    const PHRASES = [
+      { jp: "スタンプはどこにありますか？", kana: "すたんぷはどこにありますか？", zh: "請問印章放在哪裡？" },
+      { jp: "今日の渡し船は運航しますか？", kana: "きょうのわたしぶねはうんこうしますか？", zh: "請問今天的渡船有開嗎？" },
+      { jp: "このバスは〇〇駅に行きますか？", kana: "このばすは〇〇えきにいきますか？", zh: "這班巴士會到〇〇站嗎？" },
+      { jp: "日帰り入浴はまだ受付していますか？", kana: "ひがえりにゅうよくはまだうけつけしていますか？", zh: "請問日歸泡湯現在還有受理嗎？" },
+      { jp: "荷物を預かってもらえますか？", kana: "にもつをあずかってもらえますか？", zh: "請問可以寄放行李嗎？" }
+    ];
+
+    const WEATHER_SPOTS = [
+      { name: "紀伊田邊", lat: 33.73, lon: 135.38 },
+      { name: "周參見", lat: 33.54, lon: 135.50 },
+      { name: "串本・潮岬", lat: 33.47, lon: 135.78 },
+      { name: "紀伊勝浦・新宮", lat: 33.63, lon: 135.94 },
+      { name: "和歌山市", lat: 34.23, lon: 135.17 }
+    ];
+
+    let activeDay = 1;
+
+    function switchSection(secName) {
+      document.querySelectorAll(".ptab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.section === secName);
+      });
+      document.querySelectorAll(".section-view").forEach(sec => {
+        sec.classList.remove("active");
+      });
+      document.getElementById("sec-" + secName).classList.add("active");
+      if (secName === "weather") {
+        fetchAllWeather();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderDayTabs() {
+      const wrap = document.getElementById("dayTabs");
+      wrap.innerHTML = ITINERARY_DAYS.map(d => `
+        <button class="day-pill ${d.day === activeDay ? "active" : ""}" onclick="selectDay(${d.day})">
+          <strong>${d.label}</strong>
+          <small>${d.date}</small>
+        </button>
+      `).join("");
+    }
+
+    function selectDay(dayNum) {
+      activeDay = dayNum;
+      renderDayTabs();
+      renderDayDetail();
+      renderDayExpenses();
+      renderDayPhotos();
+    }
+
+    function renderDayDetail() {
+      const d = ITINERARY_DAYS.find(item => item.day === activeDay);
+      const stampsHtml = d.stamps.length
+        ? d.stamps.map(s => `<span class="stamp-tag ${s.type === "chu" ? "chu" : ""}">${s.code} ${s.name}</span>`).join("")
+        : `<span class="stamp-tag">當日無新增集章</span>`;
+
+      const mapsHtml = (d.places && d.places.length)
+        ? `
+          <div class="map-bar">
+            <div class="map-bar-label">📍 關鍵點位與車站 Google Maps</div>
+            <div class="map-btn-group">
+              ${d.places.map(p => `
+                <a class="gmap-btn" href="${gmapUrl(p.q)}" target="_blank" rel="noopener">
+                  🗺️ ${escapeHtml(p.label)}
+                </a>
+              `).join("")}
+            </div>
+          </div>
+        `
+        : "";
+
+      const stepsHtml = d.steps.map(st => `
+        <li class="timeline-item">
+          <span class="time-chip">${st.time}</span>${st.text}
+        </li>
+      `).join("");
+
+      const alertHtml = d.alert ? `<div class="alert-box">⚠️ ${d.alert}</div>` : "";
+      const noteHtml = d.note ? `<div class="warn-box">📌 ${d.note}</div>` : "";
+
+      document.getElementById("dayDetailContainer").innerHTML = `
+        <div class="card">
+          <h2 class="card-title">
+            <span>${d.label}｜${d.date}</span>
+            <span style="font-size:12px; font-weight:500; color:var(--accent-hinoki);">${d.stay}</span>
+          </h2>
+          <div style="font-weight:700; font-size:14.5px; margin-bottom:8px;">${d.title}</div>
+          <div style="margin-bottom:12px;">${stampsHtml}</div>
+          <ul class="timeline-list">${stepsHtml}</ul>
+          ${mapsHtml}
+          ${alertHtml}
+          ${noteHtml}
+        </div>
+      `;
+    }
+
+    /* 每日記帳（依 Day 獨立儲存於 localStorage） */
+    function getExpenses(dayNum) {
+      try {
+        return JSON.parse(localStorage.getItem("kumano_exp_d" + dayNum) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveExpenses(dayNum, list) {
+      localStorage.setItem("kumano_exp_d" + dayNum, JSON.stringify(list));
+    }
+
+    function addDayExpense(dayNum) {
+      const titleEl = document.getElementById("expTitle");
+      const amtEl = document.getElementById("expAmount");
+      const catEl = document.getElementById("expCat");
+      const title = titleEl.value.trim();
+      const amount = Number(amtEl.value);
+      if (!title || !amount || amount <= 0) return;
+
+      const list = getExpenses(dayNum);
+      list.unshift({
+        id: Date.now(),
+        title,
+        amount,
+        cat: catEl.value
+      });
+      saveExpenses(dayNum, list);
+      titleEl.value = "";
+      amtEl.value = "";
+      renderDayExpenses();
+    }
+
+    function deleteDayExpense(dayNum, id) {
+      const list = getExpenses(dayNum).filter(item => item.id !== id);
+      saveExpenses(dayNum, list);
+      renderDayExpenses();
+    }
+
+    function renderDayExpenses() {
+      const list = getExpenses(activeDay);
+      const total = list.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+      const itemsHtml = list.length
+        ? list.map(item => `
+          <li class="expense-item">
+            <span><span class="stamp-tag" style="margin:0 6px 0 0;">${item.cat}</span>${escapeHtml(item.title)}</span>
+            <span>
+              <strong>¥${Number(item.amount).toLocaleString()}</strong>
+              <button class="btn-danger-sm" style="margin-left:6px;" onclick="deleteDayExpense(${activeDay}, ${item.id})">刪除</button>
+            </span>
+          </li>
+        `).join("")
+        : `<li class="note-small" style="padding:6px 0;">D${activeDay} 尚無記帳紀錄，可輸入車資、餐飲或渡船費。</li>`;
+
+      document.getElementById("dayExpenseContainer").innerHTML = `
+        <div class="card">
+          <h2 class="card-title">💴 D${activeDay} 隨身記帳</h2>
+          <div class="expense-summary">
+            <span>D${activeDay} 支出小計</span>
+            <span class="expense-total">¥${total.toLocaleString()}</span>
+          </div>
+          <div class="form-row">
+            <input type="text" id="expTitle" placeholder="項目（如：安居渡船／午餐）" />
+            <input type="number" id="expAmount" placeholder="金額（日圓）" min="1" />
+          </div>
+          <div class="form-row-3">
+            <select id="expCat">
+              <option value="交通">交通／渡船</option>
+              <option value="餐飲">餐飲／補給</option>
+              <option value="門票">門票／溫泉</option>
+              <option value="其他">其他</option>
+            </select>
+            <button class="btn-primary" onclick="addDayExpense(${activeDay})">新增記帳</button>
+          </div>
+          <ul class="expense-list">${itemsHtml}</ul>
+        </div>
+      `;
+    }
+
+    /* 每日照片打卡（依 Day 獨立儲存於 localStorage，自動壓縮縮圖避免超出容量） */
+    function getPhotos(dayNum) {
+      try {
+        return JSON.parse(localStorage.getItem("kumano_photo_d" + dayNum) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePhotos(dayNum, list) {
+      try {
+        localStorage.setItem("kumano_photo_d" + dayNum, JSON.stringify(list));
+      } catch (e) {
+        alert("本機儲存空間已滿，建議刪除部分舊打卡照片後再新增。");
+      }
+    }
+
+    function handlePhotoUpload(dayNum, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      const capEl = document.getElementById("photoCaption");
+      const caption = (capEl.value || file?.name || "古道打卡").trim();
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const maxW = 640;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+
+          const list = getPhotos(dayNum);
+          list.unshift({
+            id: Date.now(),
+            caption,
+            time: new Date().toLocaleString("zh-TW", { hour12: false }),
+            src: dataUrl
+          });
+          savePhotos(dayNum, list);
+          capEl.value = "";
+          inputEl.value = "";
+          renderDayPhotos();
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function deleteDayPhoto(dayNum, id) {
+      const list = getPhotos(dayNum).filter(p => p.id !== id);
+      savePhotos(dayNum, list);
+      renderDayPhotos();
+    }
+
+    function renderDayPhotos() {
+      const list = getPhotos(activeDay);
+      const gridHtml = list.length
+        ? `<div class="photo-grid">${list.map(p => `
+            <div class="photo-card">
+              <img src="${p.src}" alt="${escapeHtml(p.caption)}" />
+              <div class="photo-meta">
+                <div class="photo-caption">${escapeHtml(p.caption)}</div>
+                <div class="photo-time">${p.time}</div>
+                <button class="btn-danger-sm" onclick="deleteDayPhoto(${activeDay}, ${p.id})">移除</button>
+              </div>
+            </div>
+          `).join("")}</div>`
+        : `<p class="note-small" style="margin-top:8px;">D${activeDay} 尚無打卡照片，點選「選擇／拍攝照片」即可留下印章或古道紀錄。</p>`;
+
+      document.getElementById("dayPhotoContainer").innerHTML = `
+        <div class="card">
+          <h2 class="card-title">📷 D${activeDay} 照片打卡</h2>
+          <input type="text" id="photoCaption" placeholder="打卡地點／印章名稱（例如：No.02 富田坂一里松跡）" style="margin-bottom:8px;" />
+          <label class="btn-primary" style="display:inline-block; cursor:pointer;">
+            選擇／拍攝照片
+            <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoUpload(${activeDay}, this)" />
+          </label>
+          ${gridHtml}
+        </div>
+      `;
+    }
+
+    function renderPhrases() {
+      document.getElementById("phraseList").innerHTML = PHRASES.map(p => `
+        <div class="phrase-item" onclick="copyText('${p.jp.replace(/'/g, "\'")}')">
+          <div class="phrase-jp">${p.jp}</div>
+          <div class="phrase-kana">${p.kana}</div>
+          <div class="phrase-zh">${p.zh}（點擊複製日文）</div>
+        </div>
+      `).join("");
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      alert("已複製日文：" + txt);
+    }
+
+    function generateHelperPhrase() {
+      const val = document.getElementById("transInput").value.trim();
+      const out = document.getElementById("transOutput");
+      if (!val) return;
+      out.style.display = "block";
+      out.innerHTML = `已為您準備查詢關鍵字「<strong>${escapeHtml(val)}</strong>」；若需精準口語或招牌翻譯，建議直接點選上方「開啟 Google 翻譯」進行即時互譯。`;
+    }
+
+    function openNorikae() {
+      const from = encodeURIComponent(document.getElementById("fromStation").value.trim() || "紀伊田辺");
+      const to = encodeURIComponent(document.getElementById("toStation").value.trim() || "周参見");
+      window.open(`https://transit.yahoo.co.jp/search/result?from=${from}&to=${to}`, "_blank", "noopener");
+    }
+
+    async function fetchAllWeather() {
+      const grid = document.getElementById("weatherGrid");
+      grid.innerHTML = `<div class="note-small" style="grid-column:1/-1;">正在讀取即時氣象資料...</div>`;
+      const cards = await Promise.all(WEATHER_SPOTS.map(async spot => {
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${spot.lat}&longitude=${spot.lon}&current=temperature_2m,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FTokyo`;
+          const res = await fetch(url);
+          const data = await res.json();
+          const cur = data.current || {};
+          const temp = cur.temperature_2m !== undefined ? `${cur.temperature_2m}°C` : "--";
+          const rain = cur.precipitation !== undefined ? `降水 ${cur.precipitation}mm` : "";
+          const wind = cur.wind_speed_10m !== undefined ? `風速 ${cur.wind_speed_10m}km/h` : "";
+          return `
+            <div class="weather-spot">
+              <strong>${spot.name}</strong>
+              <div style="font-size:16px; font-weight:700; margin:2px 0;">${temp}</div>
+              <div>${rain}・${wind}</div>
+            </div>
+          `;
+        } catch (e) {
+          return `
+            <div class="weather-spot">
+              <strong>${spot.name}</strong>
+              <div>暫無法取得即時資料</div>
+            </div>
+          `;
+        }
+      }));
+      grid.innerHTML = cards.join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    renderDayTabs();
+    renderDayDetail();
+    renderDayExpenses();
+    renderDayPhotos();
+    renderPhrases();
+  </script>
+</body>
+</html>
