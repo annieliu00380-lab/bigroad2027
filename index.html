@@ -13,14 +13,14 @@
       --bg-card: #FCF9F2;
       --bg-moss: #E7EDE4;
       --ink-sumi: #232924;
-      --ink-muted: #5C665E;
+      --ink-muted: #555F57;
       --accent-kusa: #3E6248;
       --accent-kusa-dark: #2B4532;
       --accent-shu: #B84A39;
       --accent-hinoki: #9A6B38;
       --border-stone: #D8D1C2;
-      --shadow-soft: 0 4px 16px rgba(35, 41, 36, 0.06);
-      --radius-card: 16px;
+      --shadow-soft: 0 6px 20px rgba(35, 41, 36, 0.07);
+      --radius-card: 18px;
       --radius-pill: 999px;
     }
 
@@ -33,28 +33,30 @@
       margin: 0;
       padding: 0;
       font-family: 'Noto Sans TC', 'Noto Serif JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
       background-color: var(--bg-paper);
       color: var(--ink-sumi);
-      line-height: 1.65;
+      line-height: 1.72;
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(62, 98, 72, 0.07) 0%, transparent 45%),
-        radial-gradient(circle at 88% 18%, rgba(154, 107, 56, 0.06) 0%, transparent 40%);
+        radial-gradient(circle at 12% 8%, rgba(62, 98, 72, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(154, 107, 56, 0.07) 0%, transparent 40%);
     }
 
+    /* 版面放大：手機舒適滿版，平板／桌機可寬至 720px */
     .app-shell {
-      max-width: 540px;
+      max-width: 720px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 88px;
+      padding-bottom: 96px;
     }
 
     /* 古道卷軸頁首 */
     .hero-header {
       background: linear-gradient(160deg, #2D4A36 0%, #3E6248 62%, #527358 100%);
       color: #FAF7F0;
-      padding: 22px 20px 20px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
+      padding: 26px 22px 24px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
       box-shadow: var(--shadow-soft);
       position: relative;
       overflow: hidden;
@@ -63,66 +65,66 @@
     .hero-header::after {
       content: "大辺路";
       position: absolute;
-      right: -8px;
-      bottom: -14px;
+      right: -6px;
+      bottom: -16px;
       font-family: 'Noto Serif JP', serif;
-      font-size: 76px;
+      font-size: 92px;
       font-weight: 700;
       color: rgba(250, 247, 240, 0.07);
       pointer-events: none;
-      letter-spacing: 4px;
+      letter-spacing: 5px;
     }
 
     .hero-kicker {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 13px;
       background: rgba(250, 247, 240, 0.16);
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
       letter-spacing: 0.5px;
     }
 
     .hero-title {
-      margin: 10px 0 6px;
+      margin: 12px 0 6px;
       font-family: 'Noto Serif JP', 'Noto Sans TC', serif;
-      font-size: 22px;
+      font-size: 25px;
       font-weight: 700;
       letter-spacing: 0.5px;
     }
 
     .hero-sub {
       margin: 0;
-      font-size: 13px;
-      color: rgba(250, 247, 240, 0.88);
+      font-size: 14.5px;
+      color: rgba(250, 247, 240, 0.9);
     }
 
     .hero-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .hero-badge {
-      font-size: 11.5px;
+      font-size: 13px;
       background: rgba(20, 35, 25, 0.35);
-      border: 1px solid rgba(250, 247, 240, 0.22);
-      padding: 4px 10px;
-      border-radius: 10px;
+      border: 1px solid rgba(250, 247, 240, 0.24);
+      padding: 5px 12px;
+      border-radius: 12px;
     }
 
-    /* 主分頁切換列（行程 / 翻譯 / 搭車 / 美食 / 天氣） */
+    /* 主分頁切換列 */
     .primary-tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      padding: 12px 14px 6px;
+      gap: 8px;
+      padding: 12px 16px 8px;
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(244, 239, 230, 0.94);
+      background: rgba(244, 239, 230, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-stone);
     }
@@ -131,20 +133,20 @@
       border: 1px solid var(--border-stone);
       background: var(--bg-card);
       color: var(--ink-muted);
-      border-radius: 12px;
-      padding: 8px 4px;
-      font-size: 12px;
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       transition: all 0.18s ease;
     }
 
     .ptab-btn span.icon {
-      font-size: 15px;
+      font-size: 18px;
       line-height: 1.1;
     }
 
@@ -153,12 +155,12 @@
       color: #FAF7F0;
       border-color: var(--accent-kusa);
       font-weight: 700;
-      box-shadow: 0 2px 8px rgba(62, 98, 72, 0.25);
+      box-shadow: 0 3px 10px rgba(62, 98, 72, 0.25);
     }
 
     /* 每日行程分頁列（D1 ~ D8） */
     .day-tabs-wrap {
-      padding: 10px 14px 6px;
+      padding: 12px 16px 6px;
       overflow-x: auto;
       white-space: nowrap;
       scrollbar-width: none;
@@ -175,20 +177,20 @@
       border: 1px solid var(--border-stone);
       background: var(--bg-card);
       color: var(--ink-sumi);
-      border-radius: 14px;
-      padding: 7px 12px;
-      margin-right: 8px;
+      border-radius: 16px;
+      padding: 9px 15px;
+      margin-right: 9px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 13.5px;
       transition: all 0.16s ease;
     }
 
     .day-pill strong {
-      font-size: 13px;
+      font-size: 15px;
     }
 
     .day-pill small {
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--ink-muted);
     }
 
@@ -199,12 +201,12 @@
     }
 
     .day-pill.active small {
-      color: rgba(255, 253, 249, 0.9);
+      color: rgba(255, 253, 249, 0.92);
     }
 
     /* 內容區塊 */
     .main-content {
-      padding: 10px 14px 20px;
+      padding: 10px 16px 24px;
     }
 
     .section-view {
@@ -219,15 +221,15 @@
       background: var(--bg-card);
       border: 1px solid var(--border-stone);
       border-radius: var(--radius-card);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow-soft);
     }
 
     .card-title {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       font-family: 'Noto Serif JP', 'Noto Sans TC', serif;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--accent-kusa-dark);
       display: flex;
@@ -238,13 +240,13 @@
 
     .stamp-tag {
       display: inline-block;
-      font-size: 11.5px;
-      padding: 3px 9px;
+      font-size: 13px;
+      padding: 4px 11px;
       border-radius: var(--radius-pill);
       background: var(--bg-moss);
       color: var(--accent-kusa-dark);
       border: 1px solid rgba(62, 98, 72, 0.25);
-      margin: 2px 4px 2px 0;
+      margin: 3px 5px 3px 0;
       font-weight: 500;
     }
 
@@ -256,34 +258,34 @@
 
     /* 關鍵點位與車站 Google Maps 連結按鈕群 */
     .map-bar {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px dashed var(--border-stone);
     }
 
     .map-bar-label {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--ink-muted);
-      margin-bottom: 6px;
-      font-weight: 600;
+      margin-bottom: 8px;
+      font-weight: 700;
     }
 
     .map-btn-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
 
     .gmap-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
+      gap: 5px;
+      padding: 7px 12px;
       border-radius: 999px;
       background: #F3EFE4;
       border: 1px solid #C8BFA9;
       color: #26422E;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.15s ease;
@@ -304,10 +306,10 @@
 
     .timeline-item {
       position: relative;
-      padding-left: 18px;
-      padding-bottom: 12px;
+      padding-left: 20px;
+      padding-bottom: 14px;
       border-left: 2px solid #C8D4C9;
-      font-size: 13.5px;
+      font-size: 15px;
     }
 
     .timeline-item:last-child {
@@ -319,7 +321,7 @@
       content: "";
       position: absolute;
       left: -6px;
-      top: 5px;
+      top: 6px;
       width: 10px;
       height: 10px;
       border-radius: 50%;
@@ -332,30 +334,40 @@
       font-weight: 700;
       color: var(--accent-kusa-dark);
       background: var(--bg-moss);
-      padding: 1px 7px;
-      border-radius: 6px;
-      font-size: 12px;
-      margin-right: 6px;
+      padding: 2px 9px;
+      border-radius: 7px;
+      font-size: 13px;
+      margin-right: 7px;
     }
 
     .warn-box {
       background: #FDF4E7;
       border-left: 4px solid var(--accent-hinoki);
-      padding: 11px 13px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-top: 12px;
       color: #463218;
     }
 
     .alert-box {
       background: #FDECE9;
       border-left: 4px solid var(--accent-shu);
-      padding: 11px 13px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-top: 12px;
       color: #582017;
+    }
+
+    .caution-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+    }
+
+    .caution-list li {
+      margin-bottom: 8px;
     }
 
     /* 記帳模組 */
@@ -364,14 +376,14 @@
       justify-content: space-between;
       align-items: center;
       background: var(--bg-moss);
-      padding: 10px 14px;
+      padding: 12px 16px;
       border-radius: 12px;
       margin-bottom: 12px;
-      font-size: 13.5px;
+      font-size: 15px;
     }
 
     .expense-total {
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--accent-shu);
     }
@@ -379,15 +391,15 @@
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .form-row-3 {
       display: grid;
       grid-template-columns: 1.3fr 1fr auto;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     input[type="text"],
@@ -395,12 +407,12 @@
     select,
     textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 11px 13px;
       border: 1px solid var(--border-stone);
-      border-radius: 10px;
+      border-radius: 11px;
       background: #FFFFFF;
       color: var(--ink-sumi);
-      font-size: 13.5px;
+      font-size: 15px;
       font-family: inherit;
     }
 
@@ -408,9 +420,9 @@
       background: var(--accent-kusa);
       color: #FFFFFF;
       border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 13.5px;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -419,9 +431,9 @@
       background: #EFEAE0;
       color: var(--ink-sumi);
       border: 1px solid var(--border-stone);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 12.5px;
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 13.5px;
       cursor: pointer;
     }
 
@@ -430,8 +442,8 @@
       color: var(--accent-shu);
       border: 1px solid rgba(184, 74, 57, 0.35);
       border-radius: 8px;
-      padding: 3px 8px;
-      font-size: 11.5px;
+      padding: 4px 10px;
+      font-size: 12.5px;
       cursor: pointer;
     }
 
@@ -445,9 +457,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px dashed var(--border-stone);
-      font-size: 13px;
+      font-size: 14.5px;
     }
 
     .expense-item:last-child {
@@ -458,47 +470,48 @@
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 12px;
+      gap: 12px;
+      margin-top: 14px;
     }
 
     .photo-card {
       background: #FFFFFF;
       border: 1px solid var(--border-stone);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     .photo-card img {
       width: 100%;
-      height: 124px;
+      height: 150px;
       object-fit: cover;
       display: block;
       background: #E8E3D8;
     }
 
     .photo-meta {
-      padding: 8px 9px;
+      padding: 10px 11px;
     }
 
     .photo-caption {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink-sumi);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       word-break: break-word;
     }
 
     .photo-time {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--ink-muted);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     /* 翻譯／搭車／美食／天氣 卡片樣式 */
     .phrase-item {
       border-bottom: 1px dashed var(--border-stone);
-      padding: 10px 0;
+      padding: 12px 0;
+      cursor: pointer;
     }
 
     .phrase-item:last-child {
@@ -507,25 +520,25 @@
 
     .phrase-jp {
       font-family: 'Noto Serif JP', serif;
-      font-size: 15px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--accent-kusa-dark);
     }
 
     .phrase-kana {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--ink-muted);
     }
 
     .phrase-zh {
-      font-size: 13px;
-      margin-top: 2px;
+      font-size: 14.5px;
+      margin-top: 3px;
     }
 
     .gourmet-item {
-      padding: 10px 0;
+      padding: 12px 0;
       border-bottom: 1px dashed var(--border-stone);
-      font-size: 13px;
+      font-size: 14.5px;
     }
 
     .gourmet-item:last-child {
@@ -534,44 +547,44 @@
 
     .gourmet-badge {
       display: inline-block;
-      font-size: 11px;
-      padding: 2px 8px;
+      font-size: 12.5px;
+      padding: 3px 10px;
       border-radius: var(--radius-pill);
       background: #F4ECE1;
       color: var(--accent-hinoki);
-      font-weight: 600;
-      margin-bottom: 4px;
+      font-weight: 700;
+      margin-bottom: 5px;
     }
 
     .weather-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
+      gap: 10px;
+      margin-top: 12px;
     }
 
     .weather-spot {
       background: var(--bg-moss);
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 12.5px;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13.5px;
     }
 
     .weather-spot strong {
       display: block;
       color: var(--accent-kusa-dark);
-      font-size: 13.5px;
+      font-size: 15px;
     }
 
     .note-small {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--ink-muted);
     }
 
     .link-btn {
       display: inline-block;
       margin-top: 6px;
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: var(--accent-kusa-dark);
       font-weight: 600;
       text-decoration: underline;
@@ -611,10 +624,11 @@
     </nav>
 
     <main class="main-content">
-      <!-- 分頁 1：每日行程（含 D1~D8 子分頁 + 每日記帳 + 每日照片打卡） -->
+      <!-- 分頁 1：每日行程（含 D1~D8 子分頁 + 搭車行走注意事項 + 每日記帳 + 每日照片打卡） -->
       <section id="sec-itinerary" class="section-view active">
         <div class="day-tabs-wrap" id="dayTabs"></div>
         <div id="dayDetailContainer"></div>
+        <div id="dayCautionContainer"></div>
         <div id="dayExpenseContainer"></div>
         <div id="dayPhotoContainer"></div>
       </section>
@@ -730,6 +744,14 @@
     function gmapUrl(query) {
       return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
     }
+
+    const TRANSIT_WALK_CAUTIONS = [
+      "JR 紀勢本線普通車班距較長，務必提前查好下一班車時刻並確認行駛方向（往新宮或往和歌山／紀伊田邊），2027 年 3 月改點與出發前 1～2 個月需重新核對。",
+      "日置川社區巴士「三舞線」僅週一、三、五運行，週六、週日與國定假日停駛；搭乘社區巴士請提前至站牌等候並備妥零錢。",
+      "安居の渡し僅於週六、週日與國定假日運航（1,000 日圓／人），須於乘船前 2 天 17:00 前向保存會發送 SMS 預約；遇增水、強風或天候不佳可能停航，勿在雨天或增水時硬走河岸。",
+      "新田平見道～安指平見大師堂朝田子駅一側曾公告封路至 2027-04-30 且無迂迴，若工程延期或尚未解除，切勿跨越工區，改走安全一般道路或搭 JR／巴士接往田子駅。",
+      "11 月下旬約 16:50 前後天黑，山徑、石疊與國道 42 側邊路段傍晚視線差、濕滑風險高，請隨身攜帶頭燈並設定安全折返點，不摸黑趕路。"
+    ];
 
     const ITINERARY_DAYS = [
       {
@@ -963,6 +985,7 @@
       activeDay = dayNum;
       renderDayTabs();
       renderDayDetail();
+      renderDayCautions();
       renderDayExpenses();
       renderDayPhotos();
     }
@@ -1001,14 +1024,24 @@
         <div class="card">
           <h2 class="card-title">
             <span>${d.label}｜${d.date}</span>
-            <span style="font-size:12px; font-weight:500; color:var(--accent-hinoki);">${d.stay}</span>
+            <span style="font-size:13.5px; font-weight:600; color:var(--accent-hinoki);">${d.stay}</span>
           </h2>
-          <div style="font-weight:700; font-size:14.5px; margin-bottom:8px;">${d.title}</div>
-          <div style="margin-bottom:12px;">${stampsHtml}</div>
+          <div style="font-weight:700; font-size:16px; margin-bottom:10px;">${d.title}</div>
+          <div style="margin-bottom:14px;">${stampsHtml}</div>
           <ul class="timeline-list">${stepsHtml}</ul>
           ${mapsHtml}
           ${alertHtml}
           ${noteHtml}
+        </div>
+      `;
+    }
+
+    function renderDayCautions() {
+      const itemsHtml = TRANSIT_WALK_CAUTIONS.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+      document.getElementById("dayCautionContainer").innerHTML = `
+        <div class="card">
+          <h2 class="card-title">🧭 搭車與行走注意事項</h2>
+          <ul class="caution-list">${itemsHtml}</ul>
         </div>
       `;
     }
@@ -1121,14 +1154,14 @@
       reader.onload = function(evt) {
         const img = new Image();
         img.onload = function() {
-          const maxW = 640;
+          const maxW = 720;
           const scale = img.width > maxW ? maxW / img.width : 1;
           const canvas = document.createElement("canvas");
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.75);
 
           const list = getPhotos(dayNum);
           list.unshift({
@@ -1171,7 +1204,7 @@
       document.getElementById("dayPhotoContainer").innerHTML = `
         <div class="card">
           <h2 class="card-title">📷 D${activeDay} 照片打卡</h2>
-          <input type="text" id="photoCaption" placeholder="打卡地點／印章名稱（例如：No.02 富田坂一里松跡）" style="margin-bottom:8px;" />
+          <input type="text" id="photoCaption" placeholder="打卡地點／印章名稱（例如：No.02 富田坂一里松跡）" style="margin-bottom:10px;" />
           <label class="btn-primary" style="display:inline-block; cursor:pointer;">
             選擇／拍攝照片
             <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoUpload(${activeDay}, this)" />
@@ -1227,7 +1260,7 @@
           return `
             <div class="weather-spot">
               <strong>${spot.name}</strong>
-              <div style="font-size:16px; font-weight:700; margin:2px 0;">${temp}</div>
+              <div style="font-size:18px; font-weight:700; margin:3px 0;">${temp}</div>
               <div>${rain}・${wind}</div>
             </div>
           `;
@@ -1253,9 +1286,12 @@
 
     renderDayTabs();
     renderDayDetail();
+    renderDayCautions();
     renderDayExpenses();
     renderDayPhotos();
     renderPhrases();
   </script>
 </body>
 </html>
+
+
