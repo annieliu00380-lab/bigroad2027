@@ -42,7 +42,6 @@
         radial-gradient(circle at 88% 18%, rgba(154, 107, 56, 0.07) 0%, transparent 40%);
     }
 
-    /* 版面放大：手機舒適滿版，平板／桌機可寬至 720px */
     .app-shell {
       max-width: 720px;
       margin: 0 auto;
@@ -50,7 +49,6 @@
       padding-bottom: 96px;
     }
 
-    /* 古道卷軸頁首 */
     .hero-header {
       background: linear-gradient(160deg, #2D4A36 0%, #3E6248 62%, #527358 100%);
       color: #FAF7F0;
@@ -115,7 +113,75 @@
       border-radius: 12px;
     }
 
-    /* 主分頁切換列 */
+    /* 首頁 15 章總覽卡片 */
+    .stamp-overview-card {
+      background: #FCF9F2;
+      border: 1px solid #D8D1C2;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin: 14px 16px 6px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stamp-overview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .stamp-overview-title {
+      margin: 0;
+      font-family: 'Noto Serif JP', 'Noto Sans TC', serif;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent-kusa-dark);
+    }
+
+    .stamp-grid-15 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stamp-map-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: #F4EFE6;
+      border: 1px solid #CEC5B0;
+      color: #232924;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .stamp-map-link.chu-link {
+      background: #FBF0EC;
+      border-color: #DFB5AA;
+      color: #5D2218;
+    }
+
+    .stamp-map-link:hover,
+    .stamp-map-link:active {
+      background: var(--accent-kusa);
+      border-color: var(--accent-kusa);
+      color: #FFFFFF;
+    }
+
+    .stamp-map-link.chu-link:hover,
+    .stamp-map-link.chu-link:active {
+      background: var(--accent-shu);
+      border-color: var(--accent-shu);
+      color: #FFFFFF;
+    }
+
     .primary-tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -158,7 +224,6 @@
       box-shadow: 0 3px 10px rgba(62, 98, 72, 0.25);
     }
 
-    /* 每日行程分頁列（D1 ~ D8） */
     .day-tabs-wrap {
       padding: 12px 16px 6px;
       overflow-x: auto;
@@ -204,7 +269,6 @@
       color: rgba(255, 253, 249, 0.92);
     }
 
-    /* 內容區塊 */
     .main-content {
       padding: 10px 16px 24px;
     }
@@ -239,24 +303,40 @@
     }
 
     .stamp-tag {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 13px;
       padding: 4px 11px;
       border-radius: var(--radius-pill);
       background: var(--bg-moss);
       color: var(--accent-kusa-dark);
-      border: 1px solid rgba(62, 98, 72, 0.25);
+      border: 1px solid rgba(62, 98, 72, 0.28);
       margin: 3px 5px 3px 0;
-      font-weight: 500;
+      font-weight: 600;
+      text-decoration: none;
     }
 
     .stamp-tag.chu {
       background: #F9EAE6;
       color: var(--accent-shu);
-      border-color: rgba(184, 74, 57, 0.3);
+      border-color: rgba(184, 74, 57, 0.35);
     }
 
-    /* 關鍵點位與車站 Google Maps 連結按鈕群 */
+    .stamp-tag:hover,
+    .stamp-tag:active {
+      background: var(--accent-kusa);
+      color: #FFFFFF;
+      border-color: var(--accent-kusa);
+    }
+
+    .stamp-tag.chu:hover,
+    .stamp-tag.chu:active {
+      background: var(--accent-shu);
+      color: #FFFFFF;
+      border-color: var(--accent-shu);
+    }
+
     .map-bar {
       margin-top: 12px;
       padding-top: 12px;
@@ -370,7 +450,6 @@
       margin-bottom: 8px;
     }
 
-    /* 記帳模組 */
     .expense-summary {
       display: flex;
       justify-content: space-between;
@@ -466,7 +545,6 @@
       border-bottom: none;
     }
 
-    /* 照片打卡模組 */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -507,7 +585,6 @@
       margin-bottom: 8px;
     }
 
-    /* 翻譯／搭車／美食／天氣 卡片樣式 */
     .phrase-item {
       border-bottom: 1px dashed var(--border-stone);
       padding: 12px 0;
@@ -604,7 +681,16 @@
       </div>
     </header>
 
-    <!-- 5 大主分頁 -->
+    <!-- 首頁 15 個集章處與 Google Maps 地點連結總覽 -->
+    <section class="stamp-overview-card" aria-label="15個集章處與地點連結">
+      <div class="stamp-overview-head">
+        <h2 class="stamp-overview-title">🔖 全程 15 章集章處快速地圖（大邊路 13＋中邊路 2）</h2>
+        <button class="btn-secondary" id="toggleStampGridBtn" onclick="toggleStampOverview()">收合／展開</button>
+      </div>
+      <div class="note-small">綠色為大邊路 No.01–13，紅色為中邊路 No.14–15；點擊可直接開啟 Google Maps 導航以免錯失。</div>
+      <div id="stampOverviewGrid" class="stamp-grid-15"></div>
+    </section>
+
     <nav class="primary-tabs" aria-label="主功能分頁">
       <button class="ptab-btn active" data-section="itinerary" onclick="switchSection('itinerary')">
         <span class="icon">🥾</span>每日行程
@@ -624,7 +710,6 @@
     </nav>
 
     <main class="main-content">
-      <!-- 分頁 1：每日行程（含 D1~D8 子分頁 + 搭車行走注意事項 + 每日記帳 + 每日照片打卡） -->
       <section id="sec-itinerary" class="section-view active">
         <div class="day-tabs-wrap" id="dayTabs"></div>
         <div id="dayDetailContainer"></div>
@@ -633,7 +718,6 @@
         <div id="dayPhotoContainer"></div>
       </section>
 
-      <!-- 分頁 2：翻譯 -->
       <section id="sec-translate" class="section-view">
         <div class="card">
           <h2 class="card-title">古道與移動常用日語</h2>
@@ -652,7 +736,6 @@
         </div>
       </section>
 
-      <!-- 分頁 3：搭車查詢 -->
       <section id="sec-transit" class="section-view">
         <div class="card">
           <h2 class="card-title">即時乘車查詢工具</h2>
@@ -695,7 +778,6 @@
         </div>
       </section>
 
-      <!-- 分頁 4：美食推薦 -->
       <section id="sec-gourmet" class="section-view">
         <div class="card">
           <h2 class="card-title">沿線補給與美食推薦</h2>
@@ -722,7 +804,6 @@
         </div>
       </section>
 
-      <!-- 分頁 5：即時天氣 -->
       <section id="sec-weather" class="section-view">
         <div class="card">
           <h2 class="card-title">
@@ -745,12 +826,30 @@
       return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
     }
 
+    const ALL_15_STAMPS = [
+      { code: "No.01", name: "鬪雞神社", day: "D1", type: "ohe", q: "闘鶏神社 和歌山県田辺市" },
+      { code: "No.02", name: "富田坂（一里松跡）", day: "D2", type: "ohe", q: "富田坂 一里松跡 白浜町" },
+      { code: "No.03", name: "安居の渡し", day: "D2", type: "ohe", q: "安居の渡し 白浜町" },
+      { code: "No.04", name: "地主神社", day: "D2", type: "ohe", q: "地主神社 和歌山県すさみ町" },
+      { code: "No.05", name: "周參見王子神社", day: "D2", type: "ohe", q: "周参見王子神社" },
+      { code: "No.06", name: "長井坂（和深川）", day: "D3", type: "ohe", q: "長井坂 和深川 すさみ町" },
+      { code: "No.07", name: "長井坂（見老津）", day: "D3", type: "ohe", q: "長井坂 見老津 すさみ町" },
+      { code: "No.08", name: "新田平見道", day: "D4", type: "ohe", q: "新田平見道 串本町" },
+      { code: "No.09", name: "富山平見道", day: "D4", type: "ohe", q: "富山平見道 串本町" },
+      { code: "No.10", name: "飛渡谷道", day: "D4", type: "ohe", q: "飛渡谷道 田並 串本町" },
+      { code: "No.11", name: "清水峠", day: "D5", type: "ohe", q: "清水峠 熊野古道 古座川町" },
+      { code: "No.12", name: "二河峠", day: "D5", type: "ohe", q: "二河峠 那智勝浦町" },
+      { code: "No.13", name: "駿田峠", day: "D5", type: "ohe", q: "駿田峠 那智勝浦町" },
+      { code: "No.14", name: "小狗子峠", day: "D6", type: "chu", q: "小狗子峠 那智勝浦町" },
+      { code: "No.15", name: "阿須賀神社", day: "D6", type: "chu", q: "阿須賀神社 新宮市" }
+    ];
+
     const TRANSIT_WALK_CAUTIONS = [
       "JR 紀勢本線普通車班距較長，務必提前查好下一班車時刻並確認行駛方向（往新宮或往和歌山／紀伊田邊），2027 年 3 月改點與出發前 1～2 個月需重新核對。",
       "日置川社區巴士「三舞線」僅週一、三、五運行，週六、週日與國定假日停駛；搭乘社區巴士請提前至站牌等候並備妥零錢。",
       "安居の渡し僅於週六、週日與國定假日運航（1,000 日圓／人），須於乘船前 2 天 17:00 前向保存會發送 SMS 預約；遇增水、強風或天候不佳可能停航，勿在雨天或增水時硬走河岸。",
-      "新田平見道～安指平見大師堂朝田子駅一側曾公告封路至 2027-04-30 且無迂迴，若工程延期或尚未解除，切勿跨越工區，改走安全一般道路或搭 JR／巴士接往田子駅。",
-      "11 月下旬約 16:50 前後天黑，山徑、石疊與國道 42 側邊路段傍晚視線差、濕滑風險高，請隨身攜帶頭燈並設定安全折返點，不摸黑趕路。"
+      "新田平見道封路到 2027-04-30，重開和 No.08 位置出發前要複查；若工程延期或尚未解除，切勿跨越工區，改走安全一般道路或搭 JR／巴士接往田子駅。",
+      "11 月下旬日落約 16:50，最後一段可能摸黑，頭燈帶著；No.05 當晚趕不上就隔天 D3 出發前補蓋，民宿走過去不遠。"
     ];
 
     const ITINERARY_DAYS = [
@@ -759,8 +858,10 @@
         label: "D1",
         date: "11/19(五)",
         stay: "宿：紀伊田邊",
-        title: "關西機場 → 紀伊田邊｜No.01 鬪雞神社",
-        stamps: [{ code: "No.01", name: "鬪雞神社（大邊路）", type: "ohe" }],
+        title: "關西機場 → 紀伊田邊｜No.01 鬪雞神社・黑貓寄行李",
+        stamps: [
+          { code: "No.01", name: "鬪雞神社（大邊路）", type: "ohe", q: "闘鶏神社 和歌山県田辺市" }
+        ],
         places: [
           { label: "關西機場", q: "関西空港駅" },
           { label: "JR 紀伊田邊站", q: "紀伊田辺駅" },
@@ -769,6 +870,7 @@
         steps: [
           { time: "抵達後", text: "由關西機場搭 JR 往日根野轉乘特急くろしお直達紀伊田邊（或經和歌山換普通車）。" },
           { time: "白天", text: "前往鬪雞神社蓋 No.01（章台位置與時間官方未公布，白天前往並預留找章時間；扇ヶ浜不在 15 章內，先略過）。" },
+          { time: "寄行李", text: "D1 在田邊寄出：大行李用黑貓宅急便（便利商店就能寄），指定 D3（11/21）送達癒し宿かぐら。田邊到串本同縣，隔天就到，指定日期送達沒問題。" },
           { time: "傍晚", text: "確認安居の渡し預約狀況，至超商買好 D2 早餐、午餐行動糧與飲水，早點休息。" }
         ],
         note: "提醒：押印帳請先下載／準備和歌山縣官方大邊路 13 章與中邊路 2 章版本，勿完全依賴現場臨時取得。"
@@ -777,78 +879,89 @@
         day: 2,
         label: "D2",
         date: "11/20(六)",
-        stay: "宿：周參見",
-        title: "富田坂＋安居渡船＋仏坂 → 周參見（約 24.5–25 km）",
+        stay: "宿：民宿やまぐち",
+        title: "富田坂＋安居渡船＋仏坂 → 民宿やまぐち（約 24.5–25 km）",
         stamps: [
-          { code: "No.02", name: "富田坂（一里松跡）", type: "ohe" },
-          { code: "No.03", name: "安居の渡し", type: "ohe" },
-          { code: "No.04", name: "地主神社", type: "ohe" },
-          { code: "No.05", name: "周參見王子神社", type: "ohe" }
+          { code: "No.02", name: "富田坂（一里松跡）", type: "ohe", q: "富田坂 一里松跡 白浜町" },
+          { code: "No.03", name: "安居の渡し", type: "ohe", q: "安居の渡し 白浜町" },
+          { code: "No.04", name: "地主神社", type: "ohe", q: "地主神社 和歌山県すさみ町" },
+          { code: "No.05", name: "周參見王子神社", type: "ohe", q: "周参見王子神社" }
         ],
         places: [
           { label: "紀伊富田站", q: "紀伊富田駅" },
           { label: "富田坂一里松跡", q: "富田坂 一里松跡 白浜町" },
           { label: "安居の渡し場", q: "安居の渡し 白浜町" },
+          { label: "仏坂登山口", q: "仏坂 熊野古道 すさみ町" },
           { label: "地主神社", q: "地主神社 和歌山県すさみ町" },
           { label: "周參見王子神社", q: "周参見王子神社" },
-          { label: "JR 周參見站", q: "周参見駅" }
+          { label: "民宿やまぐち", q: "民宿やまぐち すさみ町 周参見" }
         ],
         steps: [
           { time: "06:24", text: "搭早班 JR 普通車往紀伊富田（約 06:49 到），步行約 2.3 km（約 25–30 分鐘）至草堂寺登山口。" },
           { time: "07:20–11:15", text: "走富田坂約 14.3 km：一里松跡蓋 No.02，翻越安居辻松峠（檢核點：09:15 前未到峠頂需加快），下至安居蓋 No.03。" },
-          { time: "13:30", text: "搭乘安居の渡し過日置川（13:20 前報到；僅週六日祝日開航、1,000 日圓，11/18 17:00 前須 SMS 預約）。" },
-          { time: "13:45–16:40", text: "渡船上岸走仏坂含下村迂迴至地主神社蓋 No.04，再走約 4 km 鋪裝路往周參見王子神社蓋 No.05 並前往周參見住宿。" }
+          { time: "13:30", text: "安居渡船出發（13:20 前報到；僅週六日祝日開航、1,000 日圓，11/18 17:00 前須 SMS 預約），約 13:35–13:40 到對岸仏坂登山口。" },
+          { time: "13:40–15:05", text: "走仏坂（約 6.5 公里，經桂松跡、仏坂茶屋跡、下村迂迴）；約 15:05 到地主神社，蓋 No.04。" },
+          { time: "15:10–16:15", text: "沿太間川走約 4 公里進周參見市區；約 16:15–16:35 到周參見王子神社，蓋 No.05。" },
+          { time: "16:30–16:50", text: "抵達民宿やまぐち辦理入住與休息。" }
         ],
-        alert: "11 月下旬約 16:50 日落，本日里程硬且週六社區巴士三舞線停駛。頭燈必備；若 13:45 過後上岸且天色轉暗，No.05 可留 D3 早補，以安全進住為先；遇增水／強風停航且乾燥可評估口ヶ谷橋繞行，雨天增水勿硬走。"
+        alert: "11 月下旬日落約 16:50，最後一段可能摸黑，頭燈帶著。No.05 當晚趕不上就隔天 D3 出發前補蓋，民宿走過去不遠；遇增水／強風停航且乾燥可評估口ヶ谷橋繞行，雨天增水勿硬走。"
       },
       {
         day: 3,
         label: "D3",
         date: "11/21(日)",
-        stay: "宿：串本",
-        title: "長井坂完整走 → 見老津 → 搭 JR 往串本（約 10.5–11.2 km）",
+        stay: "宿：癒し宿かぐら",
+        title: "民宿やまぐち → 長井坂（No.06–07）→ 癒し宿かぐら（約 10.5–11 km）",
         stamps: [
-          { code: "No.06", name: "長井坂（和深川）", type: "ohe" },
-          { code: "No.07", name: "長井坂（見老津）", type: "ohe" }
+          { code: "No.06", name: "長井坂（和深川）", type: "ohe", q: "長井坂 和深川 すさみ町" },
+          { code: "No.07", name: "長井坂（見老津）", type: "ohe", q: "長井坂 見老津 すさみ町" }
         ],
         places: [
+          { label: "民宿やまぐち", q: "民宿やまぐち すさみ町 周参見" },
           { label: "JR 周參見站", q: "周参見駅" },
           { label: "長井坂", q: "長井坂 熊野古道 すさみ町" },
           { label: "JR 見老津站", q: "見老津駅" },
-          { label: "JR 串本站", q: "串本駅" }
+          { label: "JR 串本站", q: "串本駅" },
+          { label: "癒し宿かぐら", q: "癒し宿かぐら 串本町" }
         ],
         steps: [
-          { time: "08:30–09:00", text: "自周參見出發（若 D2 未蓋 No.05 可先補蓋），走長井坂一路往南至見老津，蓋 No.06 與 No.07。" },
-          { time: "14:35", text: "於 JR 見老津駅搭往新宮方向普通車，約 15:06 抵達串本（確認列車方向，勿搭反方向；週日社區巴士停駛）。" },
-          { time: "傍晚", text: "辦理串本住宿入住（連住兩晚，D4 可輕裝），晚餐與補給。" }
+          { time: "08:30", text: "民宿やまぐち出發（若 D2 未蓋 No.05 可先補蓋，民宿走過去不遠）。" },
+          { time: "09:00", text: "周參見站一帶進長井坂路線（經馬転坂、西濱路口）。" },
+          { time: "約 11:00", text: "長井坂（和深川）蓋 No.06，午餐休息；11:40 出發爬長井坂（經西登山口、茶屋段）。" },
+          { time: "約 13:30", text: "長井坂（見老津）蓋 No.07；約 13:50 到見老津站等車。" },
+          { time: "14:35", text: "見老津搭 JR（二手班表，確認新宮方向），15:06 到串本站，步行約 11 分鐘，約 15:20 到癒し宿かぐら入住（全程步行約 10.5–11 公里）。" }
         ],
-        note: "D3 行李需自行背過長井坂或事先安排寄送，押印帳與證件請隨身攜帶。"
+        note: "D1 自田邊以黑貓宅急便指定 D3 送達癒し宿かぐら之大行李，可於本日順利銜接；週日社區巴士停駛。"
       },
       {
         day: 4,
         label: "D4",
         date: "11/22(一)",
-        stay: "宿：串本",
-        title: "和深三道（No.08–10）＋ 潮岬最南端",
+        stay: "宿：癒し宿かぐら",
+        title: "和深三道（No.08–10）＋ 潮岬最南端＋全家黑貓寄行李（約 11.5–12 km）",
         stamps: [
-          { code: "No.08", name: "新田平見道", type: "ohe" },
-          { code: "No.09", name: "富山平見道", type: "ohe" },
-          { code: "No.10", name: "飛渡谷道", type: "ohe" }
+          { code: "No.08", name: "新田平見道", type: "ohe", q: "新田平見道 串本町" },
+          { code: "No.09", name: "富山平見道", type: "ohe", q: "富山平見道 串本町" },
+          { code: "No.10", name: "飛渡谷道", type: "ohe", q: "飛渡谷道 田並 串本町" }
         ],
         places: [
-          { label: "JR 和深站", q: "和深駅" },
-          { label: "富山平見道", q: "富山平見道 串本町" },
-          { label: "JR 田並站", q: "田並駅" },
+          { label: "癒し宿かぐら", q: "癒し宿かぐら 串本町" },
           { label: "JR 串本站", q: "串本駅" },
-          { label: "本州最南端碑", q: "本州最南端の碑 串本町" },
-          { label: "潮岬燈台", q: "潮岬灯台" }
+          { label: "和深站", q: "和深駅" },
+          { label: "JR 田並站", q: "田並駅" },
+          { label: "潮岬観光タワー", q: "潮岬観光タワー" },
+          { label: "潮岬燈台", q: "潮岬灯台" },
+          { label: "全家 串本町桟橋店", q: "ファミリーマート 串本町桟橋店" },
+          { label: "全家 串本駅前店", q: "ファミリーマート 串本駅前店" }
         ],
         steps: [
-          { time: "06:25", text: "搭串本町社區巴士和深線自串本站往和深站（約 07:00 到）。" },
-          { time: "07:05–11:43", text: "走新田平見道 No.08、富山平見道 No.09、飛渡谷道 No.10（田並站以東約 0.6 km，走完約 0.4 km 石疊核心再回田並），搭 11:43 巴士或 11:59 JR 回串本。" },
-          { time: "13:15–16:36", text: "午餐後搭 13:15 潮岬・出雲線巴士往潮岬（13:34 到），依序走観光タワー → 望樓之芝／本州最南端碑 → 潮岬燈台（最晚入場 16:15），搭 16:21 巴士回串本站（16:36 到）。" }
+          { time: "06:05", text: "かぐら出門，步行約 11 分鐘到串本站；06:25 串本站搭和深社區巴士，07:00 到和深站，開始走新田平見道。" },
+          { time: "08:00–10:45", text: "約 08:00 新田平見道蓋 No.08 → 約 09:15 富山平見道蓋 No.09 → 約 10:45 飛渡谷道蓋 No.10（在田並站東側，先蓋章再去站前）。" },
+          { time: "11:20–12:01", text: "約 11:20 田並站前等車，11:43 搭巴士，12:01 回串本站午餐（全程步行約 11.5–12 公里）。" },
+          { time: "13:15–16:36", text: "13:15 串本站搭潮岬巴士，13:34 到観光タワー，先逛塔、再最南端碑、燈台；16:21 燈台前搭巴士，16:36 回串本站，步行回かぐら。" },
+          { time: "晚間寄件", text: "D4 改用全家寄，一樣是黑貓宅急便窗口，最大 160 尺寸、25 公斤：首選ファミリーマート串本町桟橋店（串本 1908-1，24 小時，離かぐら步行約 3–5 分鐘，D4 晚上拖行李過去最方便）；備選ファミリーマート串本駅前店（串本站步行 2 分鐘）。" }
         ],
-        alert: "新田平見道封路予定至 2027-04-30、無迂迴；若延期不得闖工區，No.08 須重排。若 11:00 還沒到飛渡谷，改搭 14:29 巴士或 14:57 JR 回串本，潮岬改短看最南端碑與暮色，不硬趕燈台。"
+        alert: "新田平見道封路到 2027-04-30，重開和 No.08 位置出發前要複查；若延期不得闖工區。11 月下旬日落約 16:50，返程請注意天色與頭燈。"
       },
       {
         day: 5,
@@ -857,9 +970,9 @@
         stay: "宿：紀伊勝浦車站附近",
         title: "清水峠・二河峠・駿田峠 → 回紀伊勝浦（約 12.5–13 km）",
         stamps: [
-          { code: "No.11", name: "清水峠", type: "ohe" },
-          { code: "No.12", name: "二河峠", type: "ohe" },
-          { code: "No.13", name: "駿田峠", type: "ohe" }
+          { code: "No.11", name: "清水峠", type: "ohe", q: "清水峠 熊野古道 古座川町" },
+          { code: "No.12", name: "二河峠", type: "ohe", q: "二河峠 那智勝浦町" },
+          { code: "No.13", name: "駿田峠", type: "ohe", q: "駿田峠 那智勝浦町" }
         ],
         places: [
           { label: "JR 紀伊田原站", q: "紀伊田原駅" },
@@ -882,8 +995,8 @@
         stay: "宿：紀伊勝浦車站附近",
         title: "07:00 早起走小狗子峠＋阿須賀神社 → 浦島日歸溫泉",
         stamps: [
-          { code: "No.14", name: "小狗子峠", type: "chu" },
-          { code: "No.15", name: "阿須賀神社", type: "chu" }
+          { code: "No.14", name: "小狗子峠", type: "chu", q: "小狗子峠 那智勝浦町" },
+          { code: "No.15", name: "阿須賀神社", type: "chu", q: "阿須賀神社 新宮市" }
         ],
         places: [
           { label: "JR 宇久井站", q: "宇久井駅" },
@@ -905,7 +1018,7 @@
         day: 7,
         label: "D7",
         date: "11/25(四)",
-        stay: "宿：和歌山車站附近",
+        stay: "宿：東橫 INN（和歌山站附近）",
         title: "紀伊勝浦 → 和歌山｜下午和歌山城",
         stamps: [],
         places: [
@@ -924,18 +1037,18 @@
         day: 8,
         label: "D8",
         date: "11/26(五)",
-        stay: "返程",
-        title: "和歌山 → 關西機場（依回程航班彈性調整）",
+        stay: "返程 → 台北",
+        title: "東横INN退房 → 和歌山站 → 關西機場 → 台北",
         stamps: [],
         places: [
           { label: "JR 和歌山站", q: "和歌山駅" },
           { label: "關西機場", q: "関西空港駅" }
         ],
         steps: [
-          { time: "航班前 2.5–3h", text: "依確認之回程航班起飛時間往前推算，搭機場巴士或 JR／南海電鐵前往關西機場。" },
-          { time: "彈性原則", text: "若為午后較晚或晚班機，可視時間於市區或和歌山城停留；若為中午前後航班，優先確保準時抵達航廈。" }
+          { time: "退房出發", text: "東横INN退房 → 前往和歌山站，搭機場巴士或 JR／南海電鐵前往關西機場。" },
+          { time: "航班返台", text: "於關西機場辦理登機與出境手續，搭機返回台北（依實際航班時間提前 2.5–3 小時抵達機場）。" }
         ],
-        note: "本頁保留 D8 彈性結構，待回程機票與 2027 年交通班表確認後即可一鍵微調。"
+        note: "請依確認之回程航班起飛時間往前推算和歌山站出發班次，預留充足轉乘與通關緩衝。"
       }
     ];
 
@@ -956,6 +1069,22 @@
     ];
 
     let activeDay = 1;
+
+    function renderStampOverview() {
+      const grid = document.getElementById("stampOverviewGrid");
+      grid.innerHTML = ALL_15_STAMPS.map(s => `
+        <a class="stamp-map-link ${s.type === "chu" ? "chu-link" : ""}" href="${gmapUrl(s.q)}" target="_blank" rel="noopener">
+          <span>🗺️ <strong>${s.code}</strong> ${escapeHtml(s.name)}</span>
+          <span style="font-size:11.5px; opacity:0.85;">${s.day}</span>
+        </a>
+      `).join("");
+    }
+
+    function toggleStampOverview() {
+      const grid = document.getElementById("stampOverviewGrid");
+      const isHidden = grid.style.display === "none";
+      grid.style.display = isHidden ? "grid" : "none";
+    }
 
     function switchSection(secName) {
       document.querySelectorAll(".ptab-btn").forEach(btn => {
@@ -993,13 +1122,17 @@
     function renderDayDetail() {
       const d = ITINERARY_DAYS.find(item => item.day === activeDay);
       const stampsHtml = d.stamps.length
-        ? d.stamps.map(s => `<span class="stamp-tag ${s.type === "chu" ? "chu" : ""}">${s.code} ${s.name}</span>`).join("")
+        ? d.stamps.map(s => `
+          <a class="stamp-tag ${s.type === "chu" ? "chu" : ""}" href="${gmapUrl(s.q)}" target="_blank" rel="noopener">
+            🗺️ ${s.code} ${escapeHtml(s.name)}
+          </a>
+        `).join("")
         : `<span class="stamp-tag">當日無新增集章</span>`;
 
       const mapsHtml = (d.places && d.places.length)
         ? `
           <div class="map-bar">
-            <div class="map-bar-label">📍 關鍵點位與車站 Google Maps</div>
+            <div class="map-bar-label">📍 關鍵點位、車站與寄件門市 Google Maps</div>
             <div class="map-btn-group">
               ${d.places.map(p => `
                 <a class="gmap-btn" href="${gmapUrl(p.q)}" target="_blank" rel="noopener">
@@ -1046,7 +1179,6 @@
       `;
     }
 
-    /* 每日記帳（依 Day 獨立儲存於 localStorage） */
     function getExpenses(dayNum) {
       try {
         return JSON.parse(localStorage.getItem("kumano_exp_d" + dayNum) || "[]");
@@ -1127,7 +1259,6 @@
       `;
     }
 
-    /* 每日照片打卡（依 Day 獨立儲存於 localStorage，自動壓縮縮圖避免超出容量） */
     function getPhotos(dayNum) {
       try {
         return JSON.parse(localStorage.getItem("kumano_photo_d" + dayNum) || "[]");
@@ -1284,6 +1415,7 @@
         .replace(/"/g, "&quot;");
     }
 
+    renderStampOverview();
     renderDayTabs();
     renderDayDetail();
     renderDayCautions();
@@ -1293,6 +1425,8 @@
   </script>
 </body>
 </html>
+
+
 
 
 
